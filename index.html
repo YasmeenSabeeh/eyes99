@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>eye99 | Premium Eyewear & Instant Try-On</title>
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Core Stylesheet -->
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+  <!-- Premium Header -->
+  <header>
+    <div class="container header-container">
+      <!-- Logo -->
+      <a href="#/" class="logo">
+        <i class="fa-solid fa-eye-low-vision text-accent"></i> eye<span>99</span>
+      </a>
+
+      <!-- Navigation links -->
+      <nav>
+        <a href="#/" class="nav-link" id="nav-home">Home</a>
+        <a href="#/shop" class="nav-link" id="nav-shop">Shop Glasses</a>
+        <a href="#/face-finder" class="nav-link" id="nav-finder">Face Shape Guide</a>
+      </nav>
+
+      <!-- Header actions (Search, Theme, Wishlist, Cart) -->
+      <div class="header-actions">
+        <!-- Search bar -->
+        <div class="search-bar">
+          <input type="text" id="search-input" placeholder="Search round, aviator...">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </div>
+
+        <!-- Wishlist -->
+        <button class="action-btn" id="wishlist-btn" title="View Wishlist">
+          <i class="fa-regular fa-heart"></i>
+          <span class="badge-count" id="wishlist-count">0</span>
+        </button>
+
+        <!-- Cart trigger -->
+        <button class="action-btn" id="cart-trigger-btn" title="View Cart">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="badge-count" id="cart-count">0</span>
+        </button>
+
+        <!-- Dark Mode Toggle -->
+        <button class="action-btn" id="theme-toggle" title="Toggle Theme">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Dynamic Application Root -->
+  <main id="app-root">
+    <!-- Templates are mounted here dynamically by app.js -->
+    <div style="display: flex; align-items: center; justify-content: center; height: 400px;">
+      <div style="font-size: 1.25rem; font-weight: 600; font-family: var(--font-headings);">
+        <i class="fa-solid fa-circle-notch fa-spin text-accent" style="margin-right: 0.5rem;"></i> Loading eye99 Storefront...
+      </div>
+    </div>
+  </main>
+
+  <!-- Slide-out Shopping Cart Drawer -->
+  <div class="cart-drawer-overlay" id="cart-overlay">
+    <div class="cart-drawer" id="cart-drawer">
+      <div class="cart-drawer-header">
+        <h3><i class="fa-solid fa-bag-shopping text-accent"></i> Your Shopping Bag</h3>
+        <button class="close-cart-btn" id="close-cart-btn"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      
+      <!-- Cart Items Container -->
+      <div class="cart-items-list" id="cart-items-container">
+        <!-- JS inserts items here -->
+      </div>
+
+      <!-- Cart Drawer Footer -->
+      <div class="cart-drawer-summary" id="cart-summary-block">
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <span id="cart-subtotal">$0.00</span>
+        </div>
+        <div class="summary-row">
+          <span>Shipping & Fees</span>
+          <span id="cart-shipping">FREE</span>
+        </div>
+        <div class="summary-row total">
+          <span>Total</span>
+          <span id="cart-total">$0.00</span>
+        </div>
+        <button class="btn btn-primary" id="checkout-cta-btn" style="width: 100%; margin-top: 0.5rem;">
+          Proceed to Secure Checkout <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lens Customization Wizard Modal -->
+  <div class="modal-overlay" id="wizard-modal-overlay">
+    <div class="wizard-modal-card" id="wizard-modal-card">
+      <div class="wizard-header">
+        <h3 id="wizard-product-title">Customize Your Lenses</h3>
+        <button class="wizard-close-btn" id="wizard-close-btn"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      
+      <!-- Wizard Progress indicator -->
+      <div class="wizard-progress-bar-wrapper">
+        <div class="wizard-progress-bar-fill" id="wizard-progress-fill"></div>
+      </div>
+      
+      <!-- Wizard Content Panes -->
+      <div class="wizard-body" id="wizard-body-content">
+        
+        <!-- Step 1: Lens Power Type Selection -->
+        <div class="wizard-step-pane active" id="wizard-step-1">
+          <h4 class="wizard-step-title">1. Select Vision Correction</h4>
+          <p class="wizard-step-subtitle">What will you use these glasses for? Choose your vision correction needs.</p>
+          <div class="wizard-options-grid" id="lens-type-options">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Step 2: Lens Thickness & Coating Package -->
+        <div class="wizard-step-pane" id="wizard-step-2">
+          <h4 class="wizard-step-title">2. Choose Lens Coating & Index</h4>
+          <p class="wizard-step-subtitle">Select the thickness index and durability coatings for your lenses.</p>
+          <div class="packages-grid" id="lens-package-options">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Step 3: Prescription Input (Only shows if corrective lenses chosen) -->
+        <div class="wizard-step-pane" id="wizard-step-3">
+          <h4 class="wizard-step-title">3. Enter Vision Prescription</h4>
+          <p class="wizard-step-subtitle">Provide your eye measurements. You can enter them manually or upload a picture/PDF.</p>
+          
+          <div class="prescription-choice-grid">
+            <div class="presc-card active" id="presc-mode-manual">
+              <i class="fa-solid fa-keyboard"></i>
+              <h4>Manual Entry</h4>
+              <p>Type in your prescription details card numbers.</p>
+            </div>
+            <div class="presc-card" id="presc-mode-upload">
+              <i class="fa-solid fa-cloud-arrow-up"></i>
+              <h4>Upload File</h4>
+              <p>Attach a photo of your prescription slip.</p>
+            </div>
+          </div>
+
+          <!-- Manual Form -->
+          <div class="prescription-form-container active" id="presc-form-container">
+            <table class="prescription-table">
+              <thead>
+                <tr>
+                  <th>Eye</th>
+                  <th>Sphere (SPH)</th>
+                  <th>Cylinder (CYL)</th>
+                  <th>Axis</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="presc-row-label">Right Eye (OD)</td>
+                  <td>
+                    <select id="presc-od-sph">
+                      <option value="0.00">0.00</option>
+                      <option value="-0.25">-0.25</option>
+                      <option value="-0.50">-0.50</option>
+                      <option value="-0.75">-0.75</option>
+                      <option value="-1.00">-1.00</option>
+                      <option value="-1.25">-1.25</option>
+                      <option value="-1.50">-1.50</option>
+                      <option value="-1.75">-1.75</option>
+                      <option value="-2.00">-2.00</option>
+                      <option value="+0.25">+0.25</option>
+                      <option value="+0.50">+0.50</option>
+                      <option value="+1.00">+1.00</option>
+                    </select>
+                  </td>
+                  <td>
+                    <select id="presc-od-cyl">
+                      <option value="0.00">0.00</option>
+                      <option value="-0.25">-0.25</option>
+                      <option value="-0.50">-0.50</option>
+                      <option value="-0.75">-0.75</option>
+                      <option value="-1.00">-1.00</option>
+                    </select>
+                  </td>
+                  <td>
+                    <input type="number" id="presc-od-axis" min="0" max="180" value="0" placeholder="e.g. 90">
+                  </td>
+                </tr>
+                <tr>
+                  <td class="presc-row-label">Left Eye (OS)</td>
+                  <td>
+                    <select id="presc-os-sph">
+                      <option value="0.00">0.00</option>
+                      <option value="-0.25">-0.25</option>
+                      <option value="-0.50">-0.50</option>
+                      <option value="-0.75">-0.75</option>
+                      <option value="-1.00">-1.00</option>
+                      <option value="-1.25">-1.25</option>
+                      <option value="-1.50">-1.50</option>
+                      <option value="-1.75">-1.75</option>
+                      <option value="-2.00">-2.00</option>
+                      <option value="+0.25">+0.25</option>
+                      <option value="+0.50">+0.50</option>
+                      <option value="+1.00">+1.00</option>
+                    </select>
+                  </td>
+                  <td>
+                    <select id="presc-os-cyl">
+                      <option value="0.00">0.00</option>
+                      <option value="-0.25">-0.25</option>
+                      <option value="-0.50">-0.50</option>
+                      <option value="-0.75">-0.75</option>
+                      <option value="-1.00">-1.00</option>
+                    </select>
+                  </td>
+                  <td>
+                    <input type="number" id="presc-os-axis" min="0" max="180" value="0" placeholder="e.g. 90">
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+            
+            <div class="pd-row">
+              <label for="presc-pd">Pupillary Distance (PD):</label>
+              <select id="presc-pd">
+                <option value="60">60 mm</option>
+                <option value="61">61 mm</option>
+                <option value="62">62 mm</option>
+                <option value="63" selected>63 mm (Avg)</option>
+                <option value="64">64 mm</option>
+                <option value="65">65 mm</option>
+                <option value="66">66 mm</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- File Upload Panel -->
+          <div class="prescription-upload-box" id="presc-upload-container">
+            <i class="fa-solid fa-file-invoice"></i>
+            <h4>Drag & Drop or click to upload</h4>
+            <p>Supported file formats: JPG, PNG, PDF (Max size 5MB)</p>
+            <input type="file" id="presc-file-input" style="display: none;" accept="image/*,application/pdf">
+            <div id="upload-status" style="margin-top: 1rem; font-weight: 600;" class="text-accent"></div>
+          </div>
+        </div>
+
+      </div>
+      
+      <!-- Wizard Footer navigation buttons -->
+      <div class="wizard-footer">
+        <button class="btn btn-secondary" id="wizard-prev-btn"><i class="fa-solid fa-arrow-left"></i> Back</button>
+        <div style="font-size: 0.95rem; font-weight: 600;">
+          Price: <span class="text-accent" id="wizard-running-price">$0.00</span>
+        </div>
+        <button class="btn btn-primary" id="wizard-next-btn">Next <i class="fa-solid fa-arrow-right"></i></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Premium Footer -->
+  <footer>
+    <div class="container footer-grid">
+      <!-- Column 1: Info -->
+      <div class="footer-col">
+        <a href="#/" class="logo" style="color: #ffffff; margin-bottom: 1.5rem;">
+          <i class="fa-solid fa-eye-low-vision text-accent"></i> eye<span>99</span>
+        </a>
+        <p>Premium eyewear designed for style, durability, and comfort. Express try-on, automated scanning recommendations, and quick delivery directly to your home.</p>
+        <div class="social-links">
+          <a href="#" class="social-btn"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" class="social-btn"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="social-btn"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="#" class="social-btn"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+      </div>
+
+      <!-- Column 2: Quick Links -->
+      <div class="footer-col">
+        <h4>Shop Collections</h4>
+        <ul class="footer-links">
+          <li><a href="#/shop?type=eyeglasses">Eyeglasses</a></li>
+          <li><a href="#/shop?type=sunglasses">Sunglasses</a></li>
+          <li><a href="#/shop?shape=Round">Round Frames</a></li>
+          <li><a href="#/shop?shape=Aviator">Aviators</a></li>
+          <li><a href="#/shop?frameType=Rimless">Rimless Collection</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 3: Tools & Support -->
+      <div class="footer-col">
+        <h4>eye99 Tools</h4>
+        <ul class="footer-links">
+          <li><a href="#/face-finder">Face Shape Scanner</a></li>
+          <li><a href="#/shop">Virtual Glasses Try-On</a></li>
+          <li><a href="#">Size Calculator</a></li>
+          <li><a href="#">Prescription Guide</a></li>
+          <li><a href="#">Customer Support</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 4: Newsletter -->
+      <div class="footer-col">
+        <h4>Stay Updated</h4>
+        <p>Join the eye99 club to receive exclusive promotions, new styles alerts, and early collection releases.</p>
+        <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Thank you for subscribing!'); this.reset();">
+          <input type="email" placeholder="Your email address" required>
+          <button type="submit" class="action-btn"><i class="fa-solid fa-paper-plane"></i></button>
+        </form>
+      </div>
+    </div>
+    
+    <div class="container footer-bottom">
+      <p>&copy; 2026 eye99 Eyewear Inc. All rights reserved. Designed for excellence.</p>
+    </div>
+  </footer>
+
+  <!-- Application Engine scripts -->
+  <script type="module" src="app.js"></script>
+</body>
+</html>

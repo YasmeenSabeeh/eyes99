@@ -1,0 +1,23 @@
+{
+  "name": "eye99",
+  "version": "1.0.0",
+  "description": "Premium Eyewear E-commerce storefront with Virtual Try-On and Face Shape Scanner",
+  "main": "index.html",
+  "scripts": {
+    "dev": "vite --port 3000 --open",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "keywords": [
+    "eyewear",
+    "ecommerce",
+    "tryon",
+    "canvas",
+    "scanner"
+  ],
+  "author": "eye99 team",
+  "license": "ISC",
+  "devDependencies": {
+    "vite": "^5.2.0"
+  }
+}
